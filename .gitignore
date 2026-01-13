@@ -1,0 +1,12 @@
+.classpath
+.project
+.settings/
+bin/
+
+target/
+
+sm-frontend/node_modules/
+sm-frontend/dist/
+
+Thumbs.db
+.DS_Store

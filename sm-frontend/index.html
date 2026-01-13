@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Management</title>
+<style>
+body { font-family: Arial; }
+.form { display:none; margin-top:20px; }
+input { display:block; margin:8px 0; padding:8px; width:250px; }
+button { padding:10px; margin:5px; }
+</style>
+</head>
+<body>
+
+<h2>Student Management System</h2>
+
+<button onclick="showAdd()">Add Student</button>
+<button onclick="showDelete()">Delete Student</button>
+<button onclick="showUpdate()">Update Student</button>
+
+<!-- ADD -->
+<div id="addForm" class="form">
+<h3>Add Student</h3>
+<input id="addId" placeholder="ID">
+<input id="addName" placeholder="Name">
+<input type="date" id="addDob">
+<input id="addGender" placeholder="Gender">
+<input id="addPhone" placeholder="Phone">
+<input id="addEmail" placeholder="Email">
+<input id="addAddress" placeholder="Address">
+<button onclick="add()">Submit</button>
+</div>
+
+<!-- DELETE -->
+<div id="deleteForm" class="form">
+<h3>Delete Student</h3>
+<input id="deleteId" placeholder="ID">
+<button onclick="del()">Delete</button>
+</div>
+
+<!-- UPDATE -->
+<div id="updateForm" class="form">
+<h3>Update Student</h3>
+<input id="updateId" placeholder="ID">
+<input id="updatePhone" placeholder="New Phone">
+<input id="updateAddress" placeholder="New Address">
+<button onclick="update()">Update</button>
+</div>
+
+<script>
+function hideAll(){
+  addForm.style.display="none";
+  deleteForm.style.display="none";
+  updateForm.style.display="none";
+}
+function showAdd(){ hideAll(); addForm.style.display="block"; }
+function showDelete(){ hideAll(); deleteForm.style.display="block"; }
+function showUpdate(){ hideAll(); updateForm.style.display="block"; }
+function validateStudent(id,name,dob,gender,phone,email,address){
+  if(id===""||isNaN(id)){
+    alert("ID must be a number");
+    return false;
+  }
+  if(name.length<3){
+    alert("Name must be at least 3 characters");
+    return false;
+  }
+  if(dob===""){
+    alert("DOB is required");
+  }
+  if(gender!== "male" && gender!=="female"){
+    alert("Selece gender");
+    return false;
+  }
+  if(!/^\d{10}$/.test(phone)){
+    alert("Phone must be 10 digits");
+    return false;
+  }
+  if(!/^\S+@\S+\.\S+$/.test(email)){
+    alert("Invalid email");
+    return false;
+  }
+  if(address.length<5){
+    alert("Address too short");
+    return false;
+  }
+  return true;
+}
+function add(){
+  let data = [
+    addId.value, addName.value, addDob.value, addGender.value,
+    addPhone.value, addEmail.value, addAddress.value
+  ].join(",");
+
+  console.log("Sending:", data); // check what is being sent
+
+  fetch("http://localhost:8081/add",{
+    method:"POST",
+    headers:{"Content-Type":"text/plain"},
+    body:data
+  });
+  alert("added");
+}
+function del(){
+ fetch("http://localhost:8081/delete",{method:"POST",headers:{"Content-Type":"text/plain"},body:deleteId.value});
+ alert("Deleted");
+}
+
+function update(){
+ let data=[updateId.value,updatePhone.value,updateAddress.value].join(",");
+ fetch("http://localhost:8081/update",{method:"POST",headers:{"Content-Type":"text/plain"},body:data});
+ alert("Updated");
+}
+</script>
+</body>
+</html>
